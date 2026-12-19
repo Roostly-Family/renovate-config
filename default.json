@@ -42,6 +42,46 @@
       "minimumReleaseAge": "14 days"
     },
     {
+      "description": "Docker updates grouped separately from app and workflow updates.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest",
+        "pin",
+        "pinDigest"
+      ],
+      "groupName": "docker updates",
+      "groupSlug": "docker-updates"
+    },
+    {
+      "description": "GitHub Actions version updates grouped separately.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "groupName": "github-actions updates",
+      "groupSlug": "github-actions-updates"
+    },
+    {
+      "description": "Pin GitHub Actions to commit SHAs (Renovate equivalent of pinact) in a dedicated PR.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "pin",
+        "pinDigest"
+      ],
+      "groupName": "github-actions pin digests",
+      "groupSlug": "github-actions-pin-digests"
+    },
+    {
       "description": "Opened only after approval on the Dependency Dashboard.",
       "matchUpdateTypes": [
         "major"
