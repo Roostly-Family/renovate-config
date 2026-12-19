@@ -1,0 +1,52 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared Renovate defaults for Roostly repositories, based on fleet-infra.",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits",
+    ":semanticCommitTypeAll(chore)",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "timezone": "America/New_York",
+  "schedule": [
+    "* 0-5 * * 1"
+  ],
+  "labels": [
+    "dependencies"
+  ],
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
+  "automerge": false,
+  "platformAutomerge": false,
+  "separateMinorPatch": true,
+  "separateMultipleMajor": false,
+  "packageRules": [
+    {
+      "description": "Merged by hand.",
+      "matchUpdateTypes": [
+        "minor",
+        "digest",
+        "pin",
+        "pinDigest"
+      ],
+      "groupName": "minor updates",
+      "groupSlug": "minor-updates"
+    },
+    {
+      "description": "Merged by hand: most repositories have no tests that run on an update.",
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "groupName": "patch updates",
+      "groupSlug": "patch-updates",
+      "minimumReleaseAge": "14 days"
+    },
+    {
+      "description": "Opened only after approval on the Dependency Dashboard.",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true
+    }
+  ]
+}
