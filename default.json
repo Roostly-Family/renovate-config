@@ -9,7 +9,7 @@
   ],
   "timezone": "America/New_York",
   "schedule": [
-    "* 0-5 * * 1"
+    "* 0-5 1,15 * *"
   ],
   "labels": [
     "dependencies"
@@ -23,6 +23,13 @@
   "postUpdateOptions": [
     "gomodTidy"
   ],
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "schedule": [
+      "* * * * *"
+    ],
+    "minimumReleaseAge": null
+  },
   "packageRules": [
     {
       "description": "Merged by hand.",
@@ -84,9 +91,12 @@
       "groupSlug": "github-actions-pin-digests"
     },
     {
-      "description": "Opened only after approval on the Dependency Dashboard.",
+      "description": "Monthly schedule; opened only after approval on the Dependency Dashboard.",
       "matchUpdateTypes": [
         "major"
+      ],
+      "schedule": [
+        "* 0-5 1 * *"
       ],
       "dependencyDashboardApproval": true
     }
