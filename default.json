@@ -20,6 +20,9 @@
   "platformAutomerge": false,
   "separateMinorPatch": true,
   "separateMultipleMajor": false,
+  "postUpdateOptions": [
+    "gomodTidy"
+  ],
   "packageRules": [
     {
       "description": "Merged by hand.",
@@ -33,13 +36,12 @@
       "groupSlug": "minor-updates"
     },
     {
-      "description": "Merged by hand: most repositories have no tests that run on an update.",
+      "description": "Merged by hand.",
       "matchUpdateTypes": [
         "patch"
       ],
       "groupName": "patch updates",
-      "groupSlug": "patch-updates",
-      "minimumReleaseAge": "14 days"
+      "groupSlug": "patch-updates"
     },
     {
       "description": "Docker updates grouped separately from app and workflow updates.",
@@ -70,7 +72,7 @@
       "groupSlug": "github-actions-updates"
     },
     {
-      "description": "Pin GitHub Actions to commit SHAs (Renovate equivalent of pinact) in a dedicated PR.",
+      "description": "Pin GitHub Actions to commit SHAs in a dedicated PR.",
       "matchManagers": [
         "github-actions"
       ],
